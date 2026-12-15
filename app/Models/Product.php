@@ -4,24 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
-    use HasFactory;
-
-    /**
-     * Nama tabel eksplisit pada database
-     */
     protected $table = 'products';
-
-    /**
-     * Kolom primary key non-standar tabel products
-     */
     protected $primaryKey = 'id_product';
-
-    /**
-     * Atribut yang diizinkan untuk diisi secara massal (Mass Assignment Protection)
-     */
     protected $fillable = [
         'name_product',
         'stock_product',
@@ -29,6 +17,14 @@ class Product extends Model
         'desc_product',
         'id_category',
     ];
+
+    /**
+     * Relasi Many-to-One: Setiap produk dimiliki oleh satu kategori produk.
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(CategoryProduct::class, 'id_category', 'id_category');
+    }
 }
 
 
